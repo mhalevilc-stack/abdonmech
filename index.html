@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Abdon Mech - Acoustic Indie Pop Singer-Songwriter</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=Lora:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        /* --- GLOBAL STYLES & VARIABLES --- */
+        :root {
+            --color-background: #FAFAFA; /* Very Light Gray */
+            --color-text: #1C1C1C; /* Near Black */
+            --color-accent: #98C9A3; /* Soft Sage Green - Subtle & Catchy */
+            --color-dark-accent: #5F8E6A; /* Darker Sage for hover */
+            --font-heading: 'Lora', serif;
+            --font-body: 'Inter', sans-serif;
+            --container-width: 1000px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-body);
+            background-color: var(--color-background);
+            color: var(--color-text);
+            line-height: 1.6;
+            padding-top: 80px;
+        }
+
+        h1, h2, h3 {
+            font-family: var(--font-heading);
+            color: var(--color-text);
+            line-height: 1.2;
+        }
+
+        h1 { font-size: 3rem; }
+        h2 { font-size: 2.2rem; margin-bottom: 0.5rem; color: var(--color-dark-accent); }
+        h3 { font-size: 1.5rem; margin-bottom: 1rem; }
+
+        a {
+            color: var(--color-text);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .container {
+            max-width: var(--container-width);
+            margin: 0 auto;
+            padding: 0 1.5rem;
+        }
+
+        section {
+            padding: 5rem 0;
+            border-bottom: 1px solid #EAEAEA;
+        }
+
+        /* --- BUTTON STYLES --- */
+        .cta-button {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background-color: var(--color-accent);
+            color: var(--color-text);
+            border: 2px solid var(--color-accent);
+            border-radius: 4px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            background-color: var(--color-dark-accent);
+            color: var(--color-background);
+            cursor: pointer;
+        }
+
+        /* --- HEADER & NAVIGATION --- */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            padding: 1rem 0;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        nav ul li {
+            margin-left: 2rem;
+        }
+
+        nav a:hover {
+            color: var(--color-accent);
+        }
+
+        /* --- HERO SECTION --- */
+        #hero {
+            text-align: center;
+            padding: 8rem 0 4rem;
+        }
+
+        .hero-photo {
+            width: 180px;
+            height: 180px;
+            margin: 0 auto 1.5rem;
+            border-radius: 50%;
+            background-color: #E0E0E0;
+            background-image: url('https://via.placeholder.com/180/E0E0E0/1C1C1C?text=ARTIST+PHOTO');
+            background-size: cover;
+            border: 4px solid var(--color-accent);
+        }
+
+        .tagline {
+            font-size: 1.25rem;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+
+        /* --- THE VIBE SECTION --- */
+        #vibe .content-wrapper {
+            display: flex;
+            gap: 3rem;
+            align-items: flex-start;
+        }
+
+        .music-player-placeholder {
+            flex: 1;
+            aspect-ratio: 16/9;
+            background-color: #E5E5E5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 0.9rem;
+            border-radius: 8px;
+        }
+
+        .vibe-text {
+            flex: 1.5;
+        }
+
+        .inspirations {
+            margin-top: 1rem;
+            font-size: 0.9rem;
+            font-weight: 700;
+        }
+
+        /* --- EXPERIENCE SECTION --- */
+        #experience {
+            background-color: #F8F8F8;
+            text-align: center;
+        }
+
+        .festival-list {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            list-style: none;
+            margin-top: 2rem;
+        }
+
+        .festival-list li {
+            background-color: var(--color-accent);
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: 700;
+            color: var(--color-text);
+            white-space: nowrap;
+        }
+
+        /* --- BOOKING SERVICES SECTION --- */
+        #booking {
+            text-align: center;
+        }
+
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background-color: #FFFFFF;
+            padding: 2rem;
+            border: 1px solid #EEEEEE;
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+            transition: box-shadow 0.3s;
+        }
+
+        .service-card:hover {
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .service-card p {
+            margin-bottom: 1.5rem;
+        }
+
+        /* --- CONTACT SECTION --- */
+        #contact {
+            background-color: #F8F8F8;
+            padding-bottom: 5rem;
+        }
+
+        .contact-form {
+            max-width: 600px;
+            margin: 0 auto;
+            display: grid;
+            gap: 1.5rem;
+        }
+
+        .contact-form input[type="text"],
+        .contact-form input[type="email"],
+        .contact-form textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid #DDDDDD;
+            border-radius: 4px;
+            font-family: var(--font-body);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .social-links {
+            text-align: center;
+            margin-top: 2rem;
+            font-size: 1.5rem;
+        }
+        
+        .social-links a {
+            margin: 0 0.5rem;
+            color: var(--color-dark-accent);
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            text-align: center;
+            padding: 1.5rem 0;
+            background-color: var(--color-text);
+            color: var(--color-background);
+            font-size: 0.85rem;
+        }
+
+        /* --- RESPONSIVENESS --- */
+        @media (max-width: 768px) {
+            body { padding-top: 60px; }
+            h1 { font-size: 2.2rem; }
+            h2 { font-size: 1.8rem; }
+            section { padding: 3rem 0; }
+            
+            nav ul { justify-content: space-around; padding: 0 1rem; }
+            nav ul li { margin-left: 0; }
+            
+            #vibe .content-wrapper {
+                flex-direction: column;
+            }
+
+            .festival-list {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <header>
+        <div class="container">
+            <nav>
+                <ul>
+                    <li><a href="#vibe">Music & Vibe</a></li>
+                    <li><a href="#experience">Experience</a></li>
+                    <li><a href="#booking" class="cta-link">Bookings</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section id="hero">
+        <div class="container">
+            <div class="hero-photo"></div>
+            <h1>ABDON MECH</h1>
+            <p class="tagline">Acoustic Indie Pop. Storytelling for the soul.</p>
+            <a href="#booking" class="cta-button">Book Abdon for Your Event</a>
+        </div>
+    </section>
+
+    <section id="vibe">
+        <div class="container">
+            <h2>The Vibe</h2>
+            <div class="content-wrapper">
+                <div class="vibe-text">
+                    <p>Abdon Mech is a singer-songwriter known for his warm acoustic melodies and sincere, heartfelt lyricism. His sound is deeply rooted in modern **Indie Pop**, focusing on genuine connection through music.</p>
+                    <p>He crafts songs that feel both intimate and expansive, making him the perfect fit for thoughtful venues and events where music truly matters.</p>
+                    <p class="inspirations">
+                        Inspirations: John Mayer, Patrick Droney, Bruno Major
+                    </p>
+                </div>
+                <div class="music-player-placeholder">
+                    [Placeholder for Spotify/YouTube Embed Code]
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience">
+        <div class="container">
+            <h2>Experience</h2>
+            <p>From intimate stages to large crowds, Abdon's performance experience guarantees a polished and memorable show.</p>
+            <ul class="festival-list">
+                <li>Hornbill Music Festival</li>
+                <li>Bacardi NH7 Weekender</li>
+                <li>Ziro Music Festival</li>
+                <li>High-Profile Corporate Shows</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="booking">
+        <div class="container">
+            <h2>Bookings & Services</h2>
+            <p>Ready to elevate your event? Choose the service that best fits your needs.</p>
+            <div class="service-grid">
+                
+                <div class="service-card">
+                    <h3>Weddings & Private Events</h3>
+                    <p>Acoustic sets tailored for ceremonies, receptions, and special anniversaries. Perfect for creating an intimate, romantic atmosphere.</p>
+                    <a href="#contact" class="cta-button">Inquire for Private Hire</a>
+                </div>
+
+                <div class="service-card">
+                    <h3>Concerts & Festivals</h3>
+                    <p>Full band or solo acoustic performances ready for large-scale music events. Guaranteed crowd engagement and professional stage presence.</p>
+                    <a href="#contact" class="cta-button">Inquire for Festivals</a>
+                </div>
+
+                <div class="service-card">
+                    <h3>Corporate & Brand Shows</h3>
+                    <p>Polished entertainment for corporate gatherings, product launches, and brand activations. High-end, sophisticated background music or featured performance.</p>
+                    <a href="#contact" class="cta-button">Inquire for Corporate</a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section id="contact">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <form class="contact-form">
+                <input type="text" name="name" placeholder="Name" required>
+                <input type="email" name="email" placeholder="Email" required>
+                <textarea name="message" placeholder="Tell us about your event and dates." required></textarea>
+                <a href="#" class="cta-button" style="text-align: center;">Send Inquiry</a>
+            </form>
+            
+            <div class="social-links">
+                <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a> 
+                <a href="#" aria-label="Spotify"><i class="fab fa-spotify"></i></a>
+                <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>Built for Abdon Mech | Design by Advanced Prompt Engineering | &copy; 2025</p>
+    </footer>
+
+</body>
+</html>
